@@ -1,0 +1,206 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Checkpoint locator map: fill panel only, no page overflow */
+.checkpoint-locator-map {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.checkpoint-locator-map .maplibregl-map,
+.checkpoint-locator-map .maplibregl-canvas-container {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+}
+.checkpoint-locator-map .maplibregl-canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Checkpoint detail dialog: scroll without visible scrollbar */
+.checkpoint-dialog-body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.checkpoint-dialog-body::-webkit-scrollbar {
+  display: none;
+}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+  }
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+  }
+}
+
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', 'Open Sans', 'Montserrat', sans-serif;
+  }
+}
+
+
+/********style**************/
+.main-header-inner-row { padding-top: 20px;  padding-bottom: 20px;}
+.main-header-inner-row .logo-img-box {
+  display: flex;
+  align-items: center;
+  width: 200px;
+  max-width: 100%;
+  min-height: 57px;
+}
+.main-header-inner-row .logo-img-box img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 57px;
+  object-fit: contain;
+  object-position: left center;
+}
+.main-header-inner-row  nav { margin-right: 115px;}
+.main-header-inner-row  nav  ul li a  { font-family: 'Montserrat' !important; font-style: normal;font-weight: 500 !important;font-size: 14px !important;line-height: 22px;color: #FFFFFF !important;}
+.two-btn { gap: 20px;}
+.two-btn .same-btn {  border: 1px solid #fff;  padding: 12.5px 26px;  font-family: 'Inter';  font-style: normal;  font-weight: 500 !important;  font-size: 20.8px;  line-height: 16px;  text-align: center;  color: #FFFFFF; text-transform:capitalize; box-shadow: none;}
+.two-btn .header-profile-btn {
+  padding: 0;
+  min-width: 41px;
+  width: 41px;
+  height: 41px;
+  font-size: 0;
+  line-height: 0;
+  text-transform: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.two-btn .header-profile-btn svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  color: #ffffff;
+  stroke: #ffffff;
+}
+.two-btn .same-btn:hover {  border-color:#F57E3A; background:#F57E3A; transition: all 0.3s ease;}
+.two-btn .same-btn.same-ext-btn {  background: #F57E3A; border-color: #F57E3A;}
+.two-btn .same-btn.same-ext-btn:hover { background:transparent; color:#F57E3A;}
+.banner-main { position: relative; z-index: 1;}
+.hover-window:hover {
+  background: #f57e3a;
+  border-color: #f57e3a;
+  color: #fff;
+  transition: all 0.3s;
+}
+.four-logo { justify-content: space-between;}
+.four-logo .four-logo-inner-box:first-child{padding-left:0px;}
+.four-logo .four-logo-inner-box:last-child {padding-right:0px;}
+
+/***********Responsive-start-here***********/
+ @media (max-width: 1440px) { .grid-left-inner { padding-left: 56px;}
+ .banner-main { padding-top: 0px;}
+  }
+ 
+ @media (max-width: 1366px) {
+  .trusted-block .trusted-right-box-slider .bordeer-box-trust-slide { width: 50% !important;}
+  }
+
+ @media (max-width: 1199px) {.main-header-inner-row nav { margin-right: 50px;}
+  }
+
+ @media (max-width: 1024px) {
+.four-logo { display:grid; grid-template-columns:1fr 1fr 1fr 1fr;}
+.four-logo-inner-box {  padding: 0px 20px;}
+.trusted-block .trusted-right-box-slider .bordeer-box-trust-slide {  width: 66.6667% !important;}
+.grid-left-inner { padding-left: 40px;}
+div#mobile-menu a {  font-size: 16px !important;}
+.calfornia-left-cil-inner-box {
+    max-width: 100%;
+}
+section#view-map {
+    background-color: #040F20;
+}
+}
+
+ @media (max-width: 767px) {
+.trusted-block .trusted-right-box-slider .bordeer-box-trust-slide { width: 86.9565% !important;}
+.grid-left-inner { padding-left: 0px;}
+.four-logo { padding: 0px;}
+ }
+
+ @media (max-width: 640px) {
+.four-logo { grid-template-columns: 1fr 1fr;  display: grid; gap: 30px; padding:0px !important}
+.four-logo-inner-box { padding: 0px !important; width: 100% !important; max-width: 100% !important; min-width: 100% !important;}
+.four-logo-inner-box img { width: 100% !important; max-width: 70%; }
+ }
+ @media (max-width: 480px) {
+.protect-right-inner {flex-direction: column; row-gap: 20px; align-items: flex-start;}
+.protect-right-inner .protect-right-inner-text { width:100%; max-width:100%;}
+.report-right-image-box { width: 100%;}
+.height-app img {  height: 350px !important;  min-height: 350px !important; object-fit: contain !important;}
+.four-logo { gap: 20px;}
+ }
